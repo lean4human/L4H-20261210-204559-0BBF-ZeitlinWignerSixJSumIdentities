@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-204559-0BBF-ZeitlinWignerSixJSumIdentities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $s=(N-1)/2$, $\\lambda_i=i(i+1)$, and $H_j=\\sum_{k=1}^{j}1/k$. Write the two Wigner six-j symbols as follows.\n\n$$\n\\mathcal W^{ij\\ell}=\\left\\{\\begin{matrix}i&j&\\ell\\\\ s&s&s\\end{matrix}\\right\\},\n\\qquad\n\\mathcal W_j^i=\\left\\{\\begin{matrix}i&s&s\\\\ j&s&s\\end{matrix}\\right\\}.\n$$\n\nFor every integer $N\\ge 2$, prove the four identities below. In (2.10)–(2.12), $j$ and $\\ell$ are integers with $1\\le j,\\ell\\le N-1$. In (2.13), $j$ is an integer with $1\\le j\\le N-1$.\n\n$$\n\\sum_{i=1}^{N-1}\\frac{2i+1}{\\lambda_i}(\\mathcal W^{ij\\ell})^2\n=\\frac{1}{N|j-\\ell|(j+\\ell+1)}\n\\qquad (j\\ne\\ell). \\tag{2.10}\n$$\n\n$$\n\\sum_{i=1}^{N-1}(-1)^i\\lambda_i(2i+1)(\\mathcal W^{ij\\ell})^2\n=(-1)^{N+1}(\\lambda_j+\\lambda_\\ell)\\mathcal W_j^\\ell. \\tag{2.11}\n$$\n\n$$\n\\sum_{i=1}^{N-1}\\lambda_i(2i+1)(\\mathcal W^{ij\\ell})^2\n=\\frac{(N^2-1)(\\lambda_j+\\lambda_\\ell)-2\\lambda_j\\lambda_\\ell}{N(N^2-1)}. \\tag{2.12}\n$$\n\n$$\n\\sum_{i=1}^{N-1}\\frac{2i+1}{\\lambda_i}\n  \\left(\\frac{1}{N}+(-1)^{i+j+N}\\mathcal W_j^i\\right)\n=\\frac{2H_j}{N}. \\tag{2.13}\n$$",
+          "title": "Lichtenfelz–Modin–Preston Conjecture 1 on four Wigner six-j identities for the Zeitlin model",
+          "value": "The four weighted finite sums give the identities assumed in Theorem 3 of the paper on the Ricci curvature of the Zeitlin model."
+        },
+        "zh": {
+          "statement": "记 $s=(N-1)/2$、$\\lambda_i=i(i+1)$、$H_j=\\sum_{k=1}^{j}1/k$。记下列两种 Wigner 六 j 符号。\n\n$$\n\\mathcal W^{ij\\ell}=\\left\\{\\begin{matrix}i&j&\\ell\\\\ s&s&s\\end{matrix}\\right\\},\n\\qquad\n\\mathcal W_j^i=\\left\\{\\begin{matrix}i&s&s\\\\ j&s&s\\end{matrix}\\right\\}.\n$$\n\n对每个整数 $N\\ge 2$，证明下列四条恒等式。在式（2.10）至（2.12）中，$j$、$\\ell$ 为满足 $1\\le j,\\ell\\le N-1$ 的整数。在式（2.13）中，$j$ 为满足 $1\\le j\\le N-1$ 的整数。\n\n$$\n\\sum_{i=1}^{N-1}\\frac{2i+1}{\\lambda_i}(\\mathcal W^{ij\\ell})^2\n=\\frac{1}{N|j-\\ell|(j+\\ell+1)}\n\\qquad (j\\ne\\ell). \\tag{2.10}\n$$\n\n$$\n\\sum_{i=1}^{N-1}(-1)^i\\lambda_i(2i+1)(\\mathcal W^{ij\\ell})^2\n=(-1)^{N+1}(\\lambda_j+\\lambda_\\ell)\\mathcal W_j^\\ell. \\tag{2.11}\n$$\n\n$$\n\\sum_{i=1}^{N-1}\\lambda_i(2i+1)(\\mathcal W^{ij\\ell})^2\n=\\frac{(N^2-1)(\\lambda_j+\\lambda_\\ell)-2\\lambda_j\\lambda_\\ell}{N(N^2-1)}. \\tag{2.12}\n$$\n\n$$\n\\sum_{i=1}^{N-1}\\frac{2i+1}{\\lambda_i}\n  \\left(\\frac{1}{N}+(-1)^{i+j+N}\\mathcal W_j^i\\right)\n=\\frac{2H_j}{N}. \\tag{2.13}\n$$",
+          "title": "Zeitlin 模型的四条 Wigner 六 j 求和恒等式（Lichtenfelz、Modin 与 Preston 的猜想 1）",
+          "value": "这四条加权有限和恒等式给出了原论文定理 3 分析 Zeitlin 模型 Ricci 曲率所需的假设。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Leandro Lichtenfelz",
+          "Klas Modin",
+          "Stephen C. Preston"
+        ],
+        "locator": "arXiv:2508.09833v1. Section 2.2, page 6, Conjecture 1, equations (2.10)–(2.13). Notation on page 5, equation (2.6).",
+        "path": "README.md",
+        "prior_credit": "Leandro Lichtenfelz, Klas Modin, and Stephen C. Preston posed the four identities together as Conjecture 1. The Trureturing contributors established the full conjunction in Lean using the finite Racah formula.",
+        "revision": "61b3c799f11dfe4f2692e1bfe690c16135f317ab",
+        "sha256": "1ac171dae80089905a0cd6c5238afbb4861fa4234e958a2e31ba866e1c51e3ce"
+      },
+      "state": "preparing",
+      "target_digest": "df8e8a1839286a7b45de0160cad28272069d6d2e369146ccc5bc5bd51ead4629"
+    }
+  }
 }
