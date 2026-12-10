@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the standard Racah convention for Wigner six-j symbols. The symbol is zero if any of its four spin triples fails the triangle inequalities or has a noninteger total spin. Equation (2.10) is asserted for $j\\ne\\ell$.",
+      "id": "racah-convention",
+      "lean_fragment": "  let triangle (a b c : ℕ) : Prop :=\n    a ≤ b + c ∧ b ≤ a + c ∧ c ≤ a + b ∧ (a + b + c) % 2 = 0\n  letI triangleDecidable : ∀ a b c : ℕ, Decidable (triangle a b c) :=\n    fun a b c =>\n      inferInstanceAs (Decidable (a ≤ b + c ∧ b ≤ a + c ∧ c ≤ a + b ∧\n        (a + b + c) % 2 = 0))\n  let admissible (a b c d e f : ℕ) : Prop :=\n    triangle a b c ∧ triangle a e f ∧ triangle d b f ∧ triangle d e c\n  letI admissibleDecidable : ∀ a b c d e f : ℕ, Decidable (admissible a b c d e f) :=\n    fun a b c d e f =>\n      inferInstanceAs (Decidable (triangle a b c ∧ triangle a e f ∧\n        triangle d b f ∧ triangle d e c))\n\n  let deltaSq (a b c : ℕ) : ℚ :=\n    ((Nat.factorial ((a + b - c) / 2) : ℚ) *\n      Nat.factorial ((a + c - b) / 2) * Nat.factorial ((b + c - a) / 2)) /\n      Nat.factorial ((a + b + c) / 2 + 1)\n\n  let lower (a b c d e f : ℕ) : ℕ :=\n    max (max ((a+b+c)/2) ((a+e+f)/2)) (max ((d+b+f)/2) ((d+e+c)/2))\n\n  let upper (a b c d e f : ℕ) : ℕ :=\n    min ((a+b+d+e)/2) (min ((b+c+e+f)/2) ((c+a+f+d)/2))\n\n  let racahTerm (a b c d e f z : ℕ) : ℚ :=\n    (-1 : ℚ)^z * Nat.factorial (z+1) /\n     (Nat.factorial (z-(a+b+c)/2) * Nat.factorial (z-(a+e+f)/2) *\n      Nat.factorial (z-(d+b+f)/2) * Nat.factorial (z-(d+e+c)/2) *\n      Nat.factorial ((a+b+d+e)/2-z) * Nat.factorial ((b+c+e+f)/2-z) *\n      Nat.factorial ((c+a+f+d)/2-z) : ℚ)\n\n  let racahSum (a b c d e f : ℕ) : ℚ :=\n    Finset.sum (Finset.range (upper a b c d e f + 1)) fun z =>\n      if lower a b c d e f ≤ z then racahTerm a b c d e f z else 0\n\n  let sixJ (a b c d e f : ℕ) : ℝ :=\n    if admissible a b c d e f then\n      Real.sqrt ((deltaSq a b c * deltaSq a e f * deltaSq d b f * deltaSq d e c : ℚ) : ℝ) *\n        (racahSum a b c d e f : ℝ)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s=(N-1)/2$, $\\lambda_i=i(i+1)$, and $H_j=\\sum_{k=1}^{j}1/k$. Write the two Wigner six-j symbols as follows.\n\n$$\n\\mathcal W^{ij\\ell}=\\left\\{\\begin{matrix}i&j&\\ell\\\\ s&s&s\\end{matrix}\\right\\},\n\\qquad\n\\mathcal W_j^i=\\left\\{\\begin{matrix}i&s&s\\\\ j&s&s\\end{matrix}\\right\\}.\n$$",
+      "id": "six-j-notation",
+      "lean_fragment": "  let W (N i j l : ℕ) : ℝ :=\n    sixJ (2*i) (2*j) (2*l) (N-1) (N-1) (N-1)\n\n  let Wij (N i j : ℕ) : ℝ :=\n    sixJ (2*i) (N-1) (N-1) (2*j) (N-1) (N-1)\n\n  let casimir (i : ℕ) : ℝ := (i : ℝ)*(i+1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{i=1}^{N-1}\\frac{2i+1}{\\lambda_i}(\\mathcal W^{ij\\ell})^2\n=\\frac{1}{N|j-\\ell|(j+\\ell+1)}\n\\qquad (j\\ne\\ell). \\tag{2.10}\n$$",
+      "id": "eq-2-10",
+      "lean_fragment": "  ∀ N : ℕ, 2 ≤ N →\n    (∀ j l : ℕ, 1 ≤ j ∧ j < N → 1 ≤ l ∧ l < N → j ≠ l →\n      (Finset.sum (Finset.range (N-1)) fun i => (2*((i+1 : ℕ) : ℝ)+1)/casimir (i+1)*W N (i+1) j l^2) =\n        1/((N : ℝ)* abs ((j : ℝ)-l) *(j+l+1))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{i=1}^{N-1}(-1)^i\\lambda_i(2i+1)(\\mathcal W^{ij\\ell})^2\n=(-1)^{N+1}(\\lambda_j+\\lambda_\\ell)\\mathcal W_j^\\ell. \\tag{2.11}\n$$",
+      "id": "eq-2-11",
+      "lean_fragment": "    (∀ j l : ℕ, 1 ≤ j ∧ j < N → 1 ≤ l ∧ l < N →\n      (Finset.sum (Finset.range (N-1)) fun i => (-1 : ℝ)^(i+1)*casimir (i+1)*(2*((i+1 : ℕ) : ℝ)+1)*\n        W N (i+1) j l^2) = (-1 : ℝ)^(N+1)*(casimir j+casimir l)*Wij N l j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{i=1}^{N-1}\\lambda_i(2i+1)(\\mathcal W^{ij\\ell})^2\n=\\frac{(N^2-1)(\\lambda_j+\\lambda_\\ell)-2\\lambda_j\\lambda_\\ell}{N(N^2-1)}. \\tag{2.12}\n$$",
+      "id": "eq-2-12",
+      "lean_fragment": "    (∀ j l : ℕ, 1 ≤ j ∧ j < N → 1 ≤ l ∧ l < N →\n      (Finset.sum (Finset.range (N-1)) fun i => casimir (i+1)*(2*((i+1 : ℕ) : ℝ)+1)*W N (i+1) j l^2) =\n        (((N : ℝ)^2-1)*(casimir j+casimir l)-2*casimir j*casimir l)/\n          ((N : ℝ)*((N : ℝ)^2-1))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{i=1}^{N-1}\\frac{2i+1}{\\lambda_i}\n  \\left(\\frac{1}{N}+(-1)^{i+j+N}\\mathcal W_j^i\\right)\n=\\frac{2H_j}{N}. \\tag{2.13}\n$$",
+      "id": "eq-2-13",
+      "lean_fragment": "    (∀ j : ℕ, 1 ≤ j ∧ j < N →\n      (Finset.sum (Finset.range (N-1)) fun i => (2*((i+1 : ℕ) : ℝ)+1)/casimir (i+1)*\n        (1/(N : ℝ)+(-1 : ℝ)^(i+1+j+N)*Wij N (i+1) j)) = 2*(harmonic j : ℝ)/N)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-61b3c799f11dfe4f2692e1bfe690c16135f317ab",
+  "reading": {
+    "en": {
+      "contribution": "The target states all four exact identities for every allowable size and spin index. It uses the Racah factorial sum to specify the six-j convention and applies the unequal-index condition solely to equation (2.10).",
+      "credit": "Leandro Lichtenfelz, Klas Modin, and Stephen C. Preston posed Conjecture 1 in arXiv:2508.09833v1. The Trureturing contributors proved the entire conjunction in Lean in the fixed SumRules.result declaration.",
+      "motivation": "The four finite Wigner six-j sums arise in computing the Ricci curvature of the Zeitlin approximation to hydrodynamics on the sphere. They supply the hypotheses of Theorem 3 in the source paper.",
+      "statement": "Let $s=(N-1)/2$, $\\lambda_i=i(i+1)$, and $H_j=\\sum_{k=1}^{j}1/k$. Write the two Wigner six-j symbols as follows.\n\n$$\n\\mathcal W^{ij\\ell}=\\left\\{\\begin{matrix}i&j&\\ell\\\\ s&s&s\\end{matrix}\\right\\},\n\\qquad\n\\mathcal W_j^i=\\left\\{\\begin{matrix}i&s&s\\\\ j&s&s\\end{matrix}\\right\\}.\n$$\n\nFor every integer $N\\ge 2$, prove the four identities below. In (2.10)–(2.12), $j$ and $\\ell$ are integers with $1\\le j,\\ell\\le N-1$. In (2.13), $j$ is an integer with $1\\le j\\le N-1$.\n\n$$\n\\sum_{i=1}^{N-1}\\frac{2i+1}{\\lambda_i}(\\mathcal W^{ij\\ell})^2\n=\\frac{1}{N|j-\\ell|(j+\\ell+1)}\n\\qquad (j\\ne\\ell). \\tag{2.10}\n$$\n\n$$\n\\sum_{i=1}^{N-1}(-1)^i\\lambda_i(2i+1)(\\mathcal W^{ij\\ell})^2\n=(-1)^{N+1}(\\lambda_j+\\lambda_\\ell)\\mathcal W_j^\\ell. \\tag{2.11}\n$$\n\n$$\n\\sum_{i=1}^{N-1}\\lambda_i(2i+1)(\\mathcal W^{ij\\ell})^2\n=\\frac{(N^2-1)(\\lambda_j+\\lambda_\\ell)-2\\lambda_j\\lambda_\\ell}{N(N^2-1)}. \\tag{2.12}\n$$\n\n$$\n\\sum_{i=1}^{N-1}\\frac{2i+1}{\\lambda_i}\n  \\left(\\frac{1}{N}+(-1)^{i+j+N}\\mathcal W_j^i\\right)\n=\\frac{2H_j}{N}. \\tag{2.13}\n$$",
+      "title": "Lichtenfelz–Modin–Preston Conjecture 1 on four Wigner six-j identities for the Zeitlin model"
+    },
+    "zh": {
+      "contribution": "冻结命题在全部许可的维数与下标范围内陈述四条精确恒等式，以 Racah 阶乘和固定六 j 符号约定。只有式（2.10）要求两个下标不同。",
+      "credit": "Leandro Lichtenfelz、Klas Modin 与 Stephen C. Preston 在 arXiv:2508.09833v1 提出猜想 1。Trureturing 贡献者在固定的 Lean 声明 SumRules.result 中证明了四式的完整合取。",
+      "motivation": "这四条 Wigner 六 j 有限和恒等式来自球面流体力学 Zeitlin 近似模型的 Ricci 曲率计算，并为原论文的定理 3 提供假设。",
+      "statement": "记 $s=(N-1)/2$、$\\lambda_i=i(i+1)$、$H_j=\\sum_{k=1}^{j}1/k$。记下列两种 Wigner 六 j 符号。\n\n$$\n\\mathcal W^{ij\\ell}=\\left\\{\\begin{matrix}i&j&\\ell\\\\ s&s&s\\end{matrix}\\right\\},\n\\qquad\n\\mathcal W_j^i=\\left\\{\\begin{matrix}i&s&s\\\\ j&s&s\\end{matrix}\\right\\}.\n$$\n\n对每个整数 $N\\ge 2$，证明下列四条恒等式。在式（2.10）至（2.12）中，$j$、$\\ell$ 为满足 $1\\le j,\\ell\\le N-1$ 的整数。在式（2.13）中，$j$ 为满足 $1\\le j\\le N-1$ 的整数。\n\n$$\n\\sum_{i=1}^{N-1}\\frac{2i+1}{\\lambda_i}(\\mathcal W^{ij\\ell})^2\n=\\frac{1}{N|j-\\ell|(j+\\ell+1)}\n\\qquad (j\\ne\\ell). \\tag{2.10}\n$$\n\n$$\n\\sum_{i=1}^{N-1}(-1)^i\\lambda_i(2i+1)(\\mathcal W^{ij\\ell})^2\n=(-1)^{N+1}(\\lambda_j+\\lambda_\\ell)\\mathcal W_j^\\ell. \\tag{2.11}\n$$\n\n$$\n\\sum_{i=1}^{N-1}\\lambda_i(2i+1)(\\mathcal W^{ij\\ell})^2\n=\\frac{(N^2-1)(\\lambda_j+\\lambda_\\ell)-2\\lambda_j\\lambda_\\ell}{N(N^2-1)}. \\tag{2.12}\n$$\n\n$$\n\\sum_{i=1}^{N-1}\\frac{2i+1}{\\lambda_i}\n  \\left(\\frac{1}{N}+(-1)^{i+j+N}\\mathcal W_j^i\\right)\n=\\frac{2H_j}{N}. \\tag{2.13}\n$$",
+      "title": "Zeitlin 模型的四条 Wigner 六 j 求和恒等式（Lichtenfelz、Modin 与 Preston 的猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-204559-0BBF-ZeitlinWignerSixJSumIdentities",
+  "review_scope": {
+    "boundary_cases": "At N = 2 indices can only be 1. The off-diagonal identity first has instances at N = 3, while equations (2.11) and (2.12) allow equal indices and (2.13) applies at N = 2. Both half-integral and integral values of s use integer doubled labels.",
+    "correspondence": {
+      "conclusion": "The target is the conjunction of the inverse-Casimir, signed Casimir, unsigned Casimir, and harmonic identities, each as an equality with the right-hand side given in the corresponding numbered equation.",
+      "correspondence": "Each Lean sum uses Finset.range (N−1) with index i+1, producing the full paper range 1 through N−1. W N i j l represents W with superscript ijℓ, and Wij N i j represents the symbol with subscript j and superscript i.",
+      "definitions": "The two arrays use doubled spin labels in Lean, so s = (N−1)/2 is encoded by N−1. The finite Racah sum with four triangle factors defines the real six-j symbol. Casimir is i(i+1) and harmonic j gives the jth harmonic number.",
+      "hypotheses": "Every integer N ≥ 2 is covered. Equations (2.10) through (2.12) take integer j and ℓ from 1 through N−1. Only (2.10) requires j ≠ ℓ. Equation (2.13) takes a single integer j in the same range.",
+      "reviewer": "site-review-ZQ7vD9y4GE063abTt2LoZK3lhdSGXDrBTwSCjfWCQAk",
+      "scope": "The four equations occur together in the authors’ Conjecture 1. The conditional curvature theorem, the independently stated asymptotic Conjecture 2, and the proposed estimates for positive curvature have their own paper coordinates.",
+      "source_statement": "The source is arXiv:2508.09833v1, page 6, section 2.2, Conjecture 1 and equations (2.10) through (2.13). Page 5, equation (2.6) fixes the two six-j arrays."
+    },
+    "dependencies": "The frozen target imports Mathlib and supplies the Racah definition locally, using finite sums, factorials, rational-to-real casts, square root and harmonic numbers. The prior proof uses the corresponding Racah definitions from the pinned Trureturing commit.",
+    "domains": "Positive integer ranges in the paper correspond exactly to bounded Lean naturals. The identities are over the reals, using rational factorial expressions and harmonic numbers with their real coercions.",
+    "nonvacuity": "The size N = 3 with j = 1 and ℓ = 2 supplies a valid off-diagonal case. At N = 2 the remaining three equations have allowable labels 1, with valid Racah triangles for the six-j factors at term i = 1.",
+    "preparer": "site-publication-61b3c799f11dfe4f2692e1bfe690c16135f317ab",
+    "reviewer": "site-review-ZQ7vD9y4GE063abTt2LoZK3lhdSGXDrBTwSCjfWCQAk",
+    "source_sha256": "1ac171dae80089905a0cd6c5238afbb4861fa4234e958a2e31ba866e1c51e3ce",
+    "target_digest": "df8e8a1839286a7b45de0160cad28272069d6d2e369146ccc5bc5bd51ead4629"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leandro Lichtenfelz",
+      "Klas Modin",
+      "Stephen C. Preston"
+    ],
+    "locator": "arXiv:2508.09833v1. Section 2.2, page 6, Conjecture 1, equations (2.10)–(2.13). Notation on page 5, equation (2.6).",
+    "path": "README.md",
+    "prior_credit": "Leandro Lichtenfelz, Klas Modin, and Stephen C. Preston posed the four identities together as Conjecture 1. The Trureturing contributors established the full conjunction in Lean using the finite Racah formula.",
+    "revision": "61b3c799f11dfe4f2692e1bfe690c16135f317ab",
+    "sha256": "1ac171dae80089905a0cd6c5238afbb4861fa4234e958a2e31ba866e1c51e3ce"
+  },
+  "source_digest": "1ac171dae80089905a0cd6c5238afbb4861fa4234e958a2e31ba866e1c51e3ce",
+  "sources": {
+    "README.md": {
+      "sha256": "1ac171dae80089905a0cd6c5238afbb4861fa4234e958a2e31ba866e1c51e3ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  -- The natural labels represent twice the spins.\n  let triangle (a b c : ℕ) : Prop :=\n    a ≤ b + c ∧ b ≤ a + c ∧ c ≤ a + b ∧ (a + b + c) % 2 = 0\n  letI triangleDecidable : ∀ a b c : ℕ, Decidable (triangle a b c) :=\n    fun a b c =>\n      inferInstanceAs (Decidable (a ≤ b + c ∧ b ≤ a + c ∧ c ≤ a + b ∧\n        (a + b + c) % 2 = 0))\n  let admissible (a b c d e f : ℕ) : Prop :=\n    triangle a b c ∧ triangle a e f ∧ triangle d b f ∧ triangle d e c\n  letI admissibleDecidable : ∀ a b c d e f : ℕ, Decidable (admissible a b c d e f) :=\n    fun a b c d e f =>\n      inferInstanceAs (Decidable (triangle a b c ∧ triangle a e f ∧\n        triangle d b f ∧ triangle d e c))\n\n  let deltaSq (a b c : ℕ) : ℚ :=\n    ((Nat.factorial ((a + b - c) / 2) : ℚ) *\n      Nat.factorial ((a + c - b) / 2) * Nat.factorial ((b + c - a) / 2)) /\n      Nat.factorial ((a + b + c) / 2 + 1)\n\n  let lower (a b c d e f : ℕ) : ℕ :=\n    max (max ((a+b+c)/2) ((a+e+f)/2)) (max ((d+b+f)/2) ((d+e+c)/2))\n\n  let upper (a b c d e f : ℕ) : ℕ :=\n    min ((a+b+d+e)/2) (min ((b+c+e+f)/2) ((c+a+f+d)/2))\n\n  let racahTerm (a b c d e f z : ℕ) : ℚ :=\n    (-1 : ℚ)^z * Nat.factorial (z+1) /\n     (Nat.factorial (z-(a+b+c)/2) * Nat.factorial (z-(a+e+f)/2) *\n      Nat.factorial (z-(d+b+f)/2) * Nat.factorial (z-(d+e+c)/2) *\n      Nat.factorial ((a+b+d+e)/2-z) * Nat.factorial ((b+c+e+f)/2-z) *\n      Nat.factorial ((c+a+f+d)/2-z) : ℚ)\n\n  let racahSum (a b c d e f : ℕ) : ℚ :=\n    Finset.sum (Finset.range (upper a b c d e f + 1)) fun z =>\n      if lower a b c d e f ≤ z then racahTerm a b c d e f z else 0\n\n  let sixJ (a b c d e f : ℕ) : ℝ :=\n    if admissible a b c d e f then\n      Real.sqrt ((deltaSq a b c * deltaSq a e f * deltaSq d b f * deltaSq d e c : ℚ) : ℝ) *\n        (racahSum a b c d e f : ℝ)\n    else 0\n\n  let W (N i j l : ℕ) : ℝ :=\n    sixJ (2*i) (2*j) (2*l) (N-1) (N-1) (N-1)\n\n  let Wij (N i j : ℕ) : ℝ :=\n    sixJ (2*i) (N-1) (N-1) (2*j) (N-1) (N-1)\n\n  let casimir (i : ℕ) : ℝ := (i : ℝ)*(i+1)\n\n  ∀ N : ℕ, 2 ≤ N →\n    (∀ j l : ℕ, 1 ≤ j ∧ j < N → 1 ≤ l ∧ l < N → j ≠ l →\n      (Finset.sum (Finset.range (N-1)) fun i => (2*((i+1 : ℕ) : ℝ)+1)/casimir (i+1)*W N (i+1) j l^2) =\n        1/((N : ℝ)* abs ((j : ℝ)-l) *(j+l+1))) ∧\n    (∀ j l : ℕ, 1 ≤ j ∧ j < N → 1 ≤ l ∧ l < N →\n      (Finset.sum (Finset.range (N-1)) fun i => (-1 : ℝ)^(i+1)*casimir (i+1)*(2*((i+1 : ℕ) : ℝ)+1)*\n        W N (i+1) j l^2) = (-1 : ℝ)^(N+1)*(casimir j+casimir l)*Wij N l j) ∧\n    (∀ j l : ℕ, 1 ≤ j ∧ j < N → 1 ≤ l ∧ l < N →\n      (Finset.sum (Finset.range (N-1)) fun i => casimir (i+1)*(2*((i+1 : ℕ) : ℝ)+1)*W N (i+1) j l^2) =\n        (((N : ℝ)^2-1)*(casimir j+casimir l)-2*casimir j*casimir l)/\n          ((N : ℝ)*((N : ℝ)^2-1))) ∧\n    (∀ j : ℕ, 1 ≤ j ∧ j < N →\n      (Finset.sum (Finset.range (N-1)) fun i => (2*((i+1 : ℕ) : ℝ)+1)/casimir (i+1)*\n        (1/(N : ℝ)+(-1 : ℝ)^(i+1+j+N)*Wij N (i+1) j)) = 2*(harmonic j : ℝ)/N)\n",
+    "state": "preparing",
+    "target_digest": "df8e8a1839286a7b45de0160cad28272069d6d2e369146ccc5bc5bd51ead4629"
+  },
+  "target_id": "proposition"
+}
