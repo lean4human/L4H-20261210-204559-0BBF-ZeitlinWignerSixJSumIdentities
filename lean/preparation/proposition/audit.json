@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Triangle equality is allowed. The admissibility predicate guarantees nonnegative integral triangle factorial arguments, and the lower and upper endpoints keep Racah factorial arguments nonnegative.",
+      "clause": "racah-convention",
+      "conclusion": "The Real-valued sixJ is zero on inadmissible input and otherwise evaluates the normalized Racah expression, implementing the frozen manuscript’s Wigner convention.",
+      "definitions": "The four triples are (a,b,c), (a,e,f), (d,b,f), and (d,e,c). Their triangle factors supply the nonnegative square root of a rational product, multiplied by the signed Racah factorial sum.",
+      "dependencies": "The frozen definitions use Mathlib natural factorial, rational arithmetic, Finset.sum and Real.sqrt. They correspond to the pinned Racah definitions on lines 35 through 73.",
+      "hypotheses": "Admissibility checks each of the three triangle inequalities and an even doubled-label sum within each triple. Its test selects the Racah branch on admissible input.",
+      "nonvacuity": "The doubled labels (2,2,2,1,1,1) at N = 2 satisfy all four triple checks. Inadmissible labels can also occur in the permitted summation ranges and give zero as required.",
+      "quantifiers": "The local sixJ definition takes six natural labels a through f, each equal to twice a spin in the relevant Wigner array.",
+      "scope_and_credit": "The standard Wigner six-j symbol is the object used by the authors on pages 5 and 6. The finite Racah encoding is the convention used in the Trureturing proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even N yields half-integral s and odd N yields integral s. Each case uses valid integer doubled labels, with any triangle failures handled by sixJ.",
+      "clause": "six-j-notation",
+      "conclusion": "The local W and Wij reproduce the two arrays with doubled labels, and casimir encodes λ_i = i(i+1). The harmonic definition is used through harmonic j in equation (2.13).",
+      "definitions": "The first array has top row (i,j,ℓ) and bottom row (s,s,s). The second has top row (i,s,s) and bottom row (j,s,s), with s equal to (N−1)/2.",
+      "dependencies": "The two arrays depend on the local sixJ definition, while the Casimir factor uses natural-to-real coercion. Racah.lean lines 267 through 273 give the corresponding upstream definitions.",
+      "hypotheses": "For every N ≥ 2 the natural label N−1 represents twice s, including when s is half integral. The range constraints enter in each corresponding identity.",
+      "nonvacuity": "At N = 2, W takes labels (2,2,2,1,1,1) at i = j = ℓ = 1, while Wij takes labels (2,1,1,2,1,1) at i = j = 1.",
+      "quantifiers": "For each model size N, indices i, j and ℓ are integral spins. The relevant instances of the notation use indices from 1 through N−1.",
+      "scope_and_credit": "Equation (2.6) on page 5 fixes the arrays. The Casimir convention also appears on page 5 and the harmonic convention immediately follows (2.13) on page 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = 2 admits only j = ℓ = 1, so this implication has no unequal-label instance there. For larger N it includes both orderings of the distinct indices.",
+      "clause": "eq-2-10",
+      "conclusion": "The sum equals the reciprocal of N times the absolute value of j−ℓ times j+ℓ+1, matching the off-diagonal inverse-Casimir identity.",
+      "definitions": "Each term uses the square of W N (i+1) j l and the weight (2(i+1)+1) divided by casimir (i+1). The index difference is formed over the reals.",
+      "dependencies": "The obligation uses the local W and casimir definitions, the real absolute value and Mathlib finite sums. SumRules.claim records it as the first conjunct.",
+      "hypotheses": "Both bounded-index hypotheses appear explicitly, and the extra premise j ≠ ℓ is present in this conjunct. The denominators are positive on these indices.",
+      "nonvacuity": "At N = 3, j = 1 and ℓ = 2 meet the hypotheses, and i = 1 is a valid term with admissible Racah triangles and a positive denominator.",
+      "quantifiers": "The Lean identity is quantified over all natural N ≥ 2 and all j and ℓ with 1 ≤ j,ℓ < N, with the sum running over i+1 from 1 to N−1.",
+      "scope_and_credit": "This equality is equation (2.10) of the authors’ Conjecture 1. The pinned Trureturing declaration supplies its proof as part of the fourfold conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With N = 2 and both indices 1, the sole physical term has i = 1 and the outer sign is (-1) cubed. Diagonal instances are included at all sizes.",
+      "clause": "eq-2-11",
+      "conclusion": "The right side is (-1) to the power N+1 times the sum of the two Casimirs times Wij N l j, with exactly the sign and symbol placement of (2.11).",
+      "definitions": "The factor (-1) raised to the physical index i+1 multiplies λ, the dimension weight, and the square of W. Wij N l j represents W with upper index ℓ and lower index j.",
+      "dependencies": "The obligation uses the same finite Racah W and Wij definitions and Casimir weights as upstream SumRules.claim, with integer-valued natural exponents on real negative one.",
+      "hypotheses": "Both indices satisfy 1 ≤ j,ℓ < N. Equal indices are allowed, consistent with the common quantifier in the source and the restriction printed only in (2.10).",
+      "nonvacuity": "The assignment N = 2 and j = ℓ = 1 meets both domain conditions and contributes the i = 1 term with an admissible Wigner array.",
+      "quantifiers": "The assertion runs over all N ≥ 2 and bounded j and ℓ independently, with the signed sum taken over i+1 from 1 to N−1.",
+      "scope_and_credit": "This is equation (2.11) of the authors’ Conjecture 1. Trureturing’s SumRules.result proves the exact signed Casimir equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest model size N = 2 and j = ℓ = 1 the sum contains one term and the denominator is 6. Upper endpoints j = N−1 and ℓ = N−1 remain included.",
+      "clause": "eq-2-12",
+      "conclusion": "The numerator is (N²−1) times the sum of the two Casimirs minus twice their product, with denominator N(N²−1), exactly as in (2.12).",
+      "definitions": "The summand is λ_i times the dimension factor 2i+1 times the square of the Wigner symbol with upper indices ijℓ.",
+      "dependencies": "The exact finite sum uses the local Racah symbol and real Casimir factors. The pinned SumRules.claim contains this unsigned equality as its third conjunct.",
+      "hypotheses": "The bounds on the indices permit the diagonal. Since N ≥ 2, the real scalar N(N²−1) in the denominator is nonzero.",
+      "nonvacuity": "The admissible case N = 2 and j = ℓ = 1 witnesses the quantified domain and uses the nonempty sum with physical index i = 1.",
+      "quantifiers": "For all N ≥ 2 and all j and ℓ between 1 and N−1, the unsigned sum evaluates the Finset terms for physical indices 1 through N−1.",
+      "scope_and_credit": "This is equation (2.12) of Conjecture 1 in the original paper, proved as part of Trureturing’s SumRules.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = 2 and j = 1 give a single summand and harmonic number 1. Positive size and positive physical indices ensure N and all λ_i denominators are nonzero.",
+      "clause": "eq-2-13",
+      "conclusion": "The result is twice the jth harmonic number divided by N. Lean uses harmonic j over the rationals and coerces that value to the reals.",
+      "definitions": "The summand multiplies (2i+1)/λ_i by the parenthesis containing 1/N and the sign (-1) raised to i+j+N times W with upper index i and lower index j.",
+      "dependencies": "The formula uses the finite Racah Wij, the Casimir function and Mathlib harmonic numbers. The pinned SumRules.claim includes the same cast and phase in its fourth conjunct.",
+      "hypotheses": "The index j has the same bounds as in the paper. No second external label is needed because the source equality depends only on N and j.",
+      "nonvacuity": "The least allowed size N = 2 admits j = 1 and an admissible Wij at physical index i = 1, so the statement applies already at the lower boundary.",
+      "quantifiers": "Every natural N ≥ 2 and every j with 1 ≤ j < N is included. The summation again ranges over i+1 from 1 through N−1.",
+      "scope_and_credit": "This is equation (2.13) of the same paper conjecture. Its harmonic identity is included in the full proof by the Trureturing contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "25b59044af1be4d9f6cc3e18fb686c7b168a00166e6e20332d03259d1ec4d6bf",
+  "repository": "lean4human/L4H-20261210-204559-0BBF-ZeitlinWignerSixJSumIdentities",
+  "reviewer_operation": "site-review-ZQ7vD9y4GE063abTt2LoZK3lhdSGXDrBTwSCjfWCQAk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 5 of arXiv:2508.09833v1 gives the six-j notation in (2.6). Page 6 asks for all four equalities in Conjecture 1 and specifies the Casimir and harmonic factors. Each equality has a corresponding conjunct and the same finite summation limits, signs, powers, and denominators. The off-diagonal condition belongs to (2.10), while (2.13) is independent of ℓ. The manuscript fixes the standard Racah convention and the target spells out its finite expression and zero rule. The source reports numerical verification through N = 2048, and Theorem 3 is conditional on the conjecture. The distinct asymptotic conjecture on page 8 and the later questions about positive curvature have separate coordinates. The prior formal proof of Conjecture 1 is credited to the Trureturing contributors.",
+  "source_digest": "1ac171dae80089905a0cd6c5238afbb4861fa4234e958a2e31ba866e1c51e3ce",
+  "target_id": "proposition"
+}

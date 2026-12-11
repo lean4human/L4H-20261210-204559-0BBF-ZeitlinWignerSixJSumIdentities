@@ -24,6 +24,30 @@
           "value": "这四条加权有限和恒等式给出了原论文定理 3 分析 Zeitlin 模型 Ricci 曲率所需的假设。"
         }
       },
+      "review": {
+        "boundary_cases": "At N = 2 indices can only be 1. The off-diagonal identity first has instances at N = 3, while equations (2.11) and (2.12) allow equal indices and (2.13) applies at N = 2. Both half-integral and integral values of s use integer doubled labels.",
+        "correspondence": {
+          "conclusion": "The target is the conjunction of the inverse-Casimir, signed Casimir, unsigned Casimir, and harmonic identities, each as an equality with the right-hand side given in the corresponding numbered equation.",
+          "correspondence": "Each Lean sum uses Finset.range (N−1) with index i+1, producing the full paper range 1 through N−1. W N i j l represents W with superscript ijℓ, and Wij N i j represents the symbol with subscript j and superscript i.",
+          "definitions": "The two arrays use doubled spin labels in Lean, so s = (N−1)/2 is encoded by N−1. The finite Racah sum with four triangle factors defines the real six-j symbol. Casimir is i(i+1) and harmonic j gives the jth harmonic number.",
+          "hypotheses": "Every integer N ≥ 2 is covered. Equations (2.10) through (2.12) take integer j and ℓ from 1 through N−1. Only (2.10) requires j ≠ ℓ. Equation (2.13) takes a single integer j in the same range.",
+          "reviewer": "site-review-ZQ7vD9y4GE063abTt2LoZK3lhdSGXDrBTwSCjfWCQAk",
+          "scope": "The four equations occur together in the authors’ Conjecture 1. The conditional curvature theorem, the independently stated asymptotic Conjecture 2, and the proposed estimates for positive curvature have their own paper coordinates.",
+          "source_statement": "The source is arXiv:2508.09833v1, page 6, section 2.2, Conjecture 1 and equations (2.10) through (2.13). Page 5, equation (2.6) fixes the two six-j arrays."
+        },
+        "dependencies": "The frozen target imports Mathlib and supplies the Racah definition locally, using finite sums, factorials, rational-to-real casts, square root and harmonic numbers. The prior proof uses the corresponding Racah definitions from the pinned Trureturing commit.",
+        "domains": "Positive integer ranges in the paper correspond exactly to bounded Lean naturals. The identities are over the reals, using rational factorial expressions and harmonic numbers with their real coercions.",
+        "evidence": {
+          "audit_sha256": "cddc1f11bbf49e5c4f21e5817e508a5ca87701380582726c579517ceb3c1048d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "25b59044af1be4d9f6cc3e18fb686c7b168a00166e6e20332d03259d1ec4d6bf"
+        },
+        "nonvacuity": "The size N = 3 with j = 1 and ℓ = 2 supplies a valid off-diagonal case. At N = 2 the remaining three equations have allowable labels 1, with valid Racah triangles for the six-j factors at term i = 1.",
+        "preparer": "site-publication-61b3c799f11dfe4f2692e1bfe690c16135f317ab",
+        "reviewer": "site-review-ZQ7vD9y4GE063abTt2LoZK3lhdSGXDrBTwSCjfWCQAk",
+        "source_sha256": "1ac171dae80089905a0cd6c5238afbb4861fa4234e958a2e31ba866e1c51e3ce",
+        "target_digest": "df8e8a1839286a7b45de0160cad28272069d6d2e369146ccc5bc5bd51ead4629"
+      },
       "source": {
         "authors": [
           "Leandro Lichtenfelz",
@@ -36,7 +60,7 @@
         "revision": "61b3c799f11dfe4f2692e1bfe690c16135f317ab",
         "sha256": "1ac171dae80089905a0cd6c5238afbb4861fa4234e958a2e31ba866e1c51e3ce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "df8e8a1839286a7b45de0160cad28272069d6d2e369146ccc5bc5bd51ead4629"
     }
   }
